@@ -16,6 +16,11 @@ real test output.
 
 ## 1. Scope and responsibility boundary
 
+> **Teammates integrating this module:** read `INTEGRATION.md`. It states which
+> files exist today, the exact service and HTTP contract this module commits
+> to, the question-routing rule (which questions must go to the Python rule
+> engine instead of here), and the single-writer rule for ChromaDB.
+
 This module owns exactly one thing: the policy knowledge path.
 
 ```
