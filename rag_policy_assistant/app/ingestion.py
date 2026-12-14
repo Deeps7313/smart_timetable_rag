@@ -778,3 +778,76 @@ def ingest_uploaded_pdf(
         department=department,
         settings=settings,
     )
+
+
+def chunk_documents(
+    pages: list[Any],
+    document_id: str,
+    document_name: str,
+    version: str | None = "1.0",
+    department: str | None = None,
+    chunk_size: int | None = None,
+    chunk_overlap: int | None = None,
+) -> list[dict[str, Any]]:
+    """Adapter around `chunk_pages` returning dictionary chunks for route ingestion."""
+    meta = DocumentMeta(
+        document_id=document_id,
+        document_name=document_name,
+        version=version or "1.0",
+        department=department,
+    )
+    raw_chunks = chunk_pages(pages, meta)
+    normalized: list[dict[str, Any]] = []
+    for idx, item in enumerate(raw_chunks):
+        if isinstance(item, dict):
+            text = item.get("text", "")
+            chunk_idx = item.get("chunk_index", idx)
+            chunk_meta = dict(item.get("metadata") or {})
+        else:
+            text = getattr(item, "text", "")
+            chunk_idx = getattr(item, "chunk_index", idx)
+            raw_meta = getattr(item, "metadata", None)
+            if isinstance(raw_meta, dict):
+                chunk_meta = dict(raw_meta)
+            elif raw_meta is not None:
+                chunk_meta = {
+                    k: getattr(raw_meta, k)
+                    for k in ("document_id", "document_name", "page", "version", "department", "chunk_id")
+                    if hasattr(raw_meta, k)
+                }
+            else:
+                chunk_meta = {}
+
+        chunk_meta.setdefault("document_id", document_id)
+        chunk_meta.setdefault("document_name", document_name)
+        chunk_meta.setdefault("version", version or "1.0")
+        if department is not None:
+            chunk_meta.setdefault("department", department)
+
+        if chunk_size is not None and len(text) > chunk_size:
+            text = text[:chunk_size]
+
+        normalized.append(
+            {
+                "chunk_index": chunk_idx,
+                "text": text,
+                "metadata": chunk_meta,
+            }
+        )
+    return normalized
+
+
+def load_and_validate_pdf(
+    pdf_path: Path | str,
+    max_bytes: int | None = None,
+    max_pages: int | None = None,
+) -> list[Any]:
+    """Adapter around `extract_pages` for route-based PDF loading and validation."""
+    path = Path(pdf_path)
+    if max_bytes is not None and path.exists() and path.stat().st_size > max_bytes:
+        raise PDFTooLargeError(f"PDF exceeds maximum allowed size of {max_bytes} bytes.")
+    pages = extract_pages(path)
+    page_list = list(pages)
+    if max_pages is not None and len(page_list) > max_pages:
+        raise TooManyPagesError(f"PDF exceeds maximum allowed page count of {max_pages}.")
+    return page_list
