@@ -1,0 +1,45 @@
+# =====================================================================
+# RAG College Policy Assistant - Python dependencies
+#
+# Pinned to the versions that were actually installed and verified on
+# 2026-12-14 (CPython 3.11.2, Linux x86_64). See DEVELOPMENT_STATUS.md.
+#
+# IMPORTANT - CPU-only PyTorch
+#   sentence-transformers requires torch. The default PyPI wheel bundles a
+#   CUDA runtime (~2 GB). Embeddings here run on CPU, so install the CPU
+#   wheel first:
+#
+#       pip install --index-url https://download.pytorch.org/whl/cpu torch
+#       pip install -r requirements.txt
+#
+#   See README.md -> Installation.
+# =====================================================================
+
+# --- Web layer (FastAPI integration) ---------------------------------
+fastapi==0.168.0
+uvicorn[standard]==0.56.0
+python-multipart==0.0.34          # multipart/form-data PDF uploads
+pydantic==2.14.4
+pydantic-settings==2.16.4
+
+# --- Configuration ---------------------------------------------------
+python-dotenv==1.2.4
+
+# --- Document processing (LangChain + PyPDF) -------------------------
+langchain-text-splitters==1.2.0   # RecursiveCharacterTextSplitter
+langchain-community==0.4.2        # PyPDFLoader (upstream is being sunset;
+                                  # Phase 2 falls back to pypdf if absent)
+pypdf==7.3.1
+
+# --- Embeddings (local, Sentence Transformers) -----------------------
+sentence-transformers==6.3.0      # all-MiniLM-L6-v2 -> 384-dim vectors
+                                  # (requires torch; install CPU wheel first)
+
+# --- Vector database (local, persistent) -----------------------------
+chromadb==1.5.9
+
+# --- LLM (cloud Gemini via the current Google Gen AI SDK) ------------
+google-genai==3.9.0
+
+# --- HTTP client (Gemini transport + FastAPI TestClient) -------------
+httpx==0.29.0

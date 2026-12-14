@@ -1,0 +1,49 @@
+# ---------------------------------------------------------------
+# Secrets and environment configuration
+# ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ---------------------------------------------------------------
+# RAG runtime data (documents are institutional data, not source)
+# ---------------------------------------------------------------
+vector_db/
+data/documents/*
+!data/documents/.gitkeep
+
+# ----------------------------------------------------------------------
+# Synthetic sample corpus: intentionally COMMITTED
+# ----------------------------------------------------------------------
+# These six PDFs are tracked so that a fresh clone can run
+#     python scripts/verify_dummy_data.py
+# and get 9/9 immediately, with no generation step first.
+# They contain no institutional data: every page is banner-marked
+# "SYNTHETIC SAMPLE POLICY - NOT AN OFFICIAL COLLEGE POLICY." and the whole
+# corpus is ~124 KB. Regenerate them at any time with
+#     python scripts/generate_dummy_data.py --force
+# Malformed fixtures under data/test_fixtures/ are committed for the same
+# reason and are relied on by the ingestion error-handling tests.
+
+# Upload temp files
+*.tmp
+*.part
+
+# ---------------------------------------------------------------
+# Shareable archives produced by scripts/package_share.py
+# ---------------------------------------------------------------
+/*.zip
+/*.zip.sha256
+dist/

@@ -1,0 +1,53 @@
+# =====================================================================
+# Repository root ignore rules
+# =====================================================================
+# Git repository root is /workspace. It contains:
+#
+#   rag_policy_assistant/              the RAG policy assistant module
+#   rag_policy_assistant_share.zip     handover archive (build artefact)
+#   rag_policy_assistant_share.zip.sha256
+#
+# The module keeps its own rag_policy_assistant/.gitignore, and Git honours
+# nested ignore files, so those rules (.env, .venv/, __pycache__/,
+# .pytest_cache/, vector_db/, data/documents/*) still apply inside the module.
+# The rules below cover the repository root itself.
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# Handover archives produced by rag_policy_assistant/scripts/package_share.py
+# ---------------------------------------------------------------------
+# Never committed. They are regenerable build artefacts, and committing a
+# binary duplicate of the tracked tree would drift out of sync silently.
+# Rebuild with:  python rag_policy_assistant/scripts/package_share.py
+/*.zip
+/*.zip.sha256
+dist/
+
+# ---------------------------------------------------------------------
+# Secrets (defence in depth: the module has its own identical rules)
+# ---------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---------------------------------------------------------------------
+# Python virtual environments and caches
+# ---------------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------------------------------------------------------------------
+# OS / editor noise
+# ---------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

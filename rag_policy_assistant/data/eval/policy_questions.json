@@ -1,0 +1,168 @@
+{
+  "note": "Evaluation questions for retrieval. 'expected_page' and 'key_phrase' are verified against the real extracted PDF text by scripts/verify_dummy_data.py; they must never be guessed.",
+  "total": 15,
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "How many days of casual leave are allowed for faculty members?",
+      "expected_documents": [
+        "Faculty_Leave_Policy.pdf"
+      ],
+      "expected_page": 2,
+      "key_phrase": "Casual Leave (CL): 12 working days",
+      "category": "leave",
+      "answerable": true
+    },
+    {
+      "id": "Q02",
+      "question": "What is the procedure for applying for faculty leave?",
+      "expected_documents": [
+        "Faculty_Leave_Policy.pdf"
+      ],
+      "expected_page": 3,
+      "key_phrase": "Form L-1",
+      "category": "leave",
+      "answerable": true
+    },
+    {
+      "id": "Q03",
+      "question": "What is the maximum teaching workload for an Assistant Professor per week?",
+      "expected_documents": [
+        "Faculty_Workload_Policy.pdf"
+      ],
+      "expected_page": 2,
+      "key_phrase": "Assistant Professor: maximum 18 workload hours",
+      "category": "workload",
+      "answerable": true
+    },
+    {
+      "id": "Q04",
+      "question": "What is the maximum weekly teaching workload of any faculty member including substitution hours?",
+      "expected_documents": [
+        "Faculty_Workload_Policy.pdf"
+      ],
+      "expected_page": 2,
+      "key_phrase": "exceed 22 workload hours",
+      "category": "workload",
+      "answerable": true
+    },
+    {
+      "id": "Q05",
+      "question": "What happens if a faculty member is absent for more than three working days?",
+      "expected_documents": [
+        "Faculty_Substitution_Guidelines.pdf"
+      ],
+      "expected_page": 1,
+      "key_phrase": "formal substitution arrangement",
+      "category": "substitution",
+      "answerable": true
+    },
+    {
+      "id": "Q06",
+      "question": "What eligibility criteria must a substitute faculty member satisfy?",
+      "expected_documents": [
+        "Faculty_Substitution_Guidelines.pdf"
+      ],
+      "expected_page": 2,
+      "key_phrase": "Subject competence",
+      "category": "substitution",
+      "answerable": true
+    },
+    {
+      "id": "Q07",
+      "question": "What are the department specific substitution rules for Electronics and Communication Engineering?",
+      "expected_documents": [
+        "Faculty_Substitution_Guidelines.pdf"
+      ],
+      "expected_page": 4,
+      "key_phrase": "specialisation stream",
+      "category": "substitution",
+      "answerable": true
+    },
+    {
+      "id": "Q08",
+      "question": "How many workload hours per week may a faculty member substitute?",
+      "expected_documents": [
+        "Faculty_Substitution_Guidelines.pdf"
+      ],
+      "expected_page": 3,
+      "key_phrase": "more than six workload hours per week",
+      "category": "substitution",
+      "answerable": true
+    },
+    {
+      "id": "Q09",
+      "question": "How many faculty members of the Computer Science department may be on leave on the same working day?",
+      "expected_documents": [
+        "Faculty_Leave_Policy.pdf",
+        "Department_Guidelines_CSE.pdf"
+      ],
+      "expected_page": null,
+      "key_phrase": "three faculty members",
+      "category": "department",
+      "answerable": true
+    },
+    {
+      "id": "Q10",
+      "question": "What attendance percentage must a student have to appear for the end semester examination?",
+      "expected_documents": [
+        "Academic_Regulations.pdf"
+      ],
+      "expected_page": 2,
+      "key_phrase": "75 percent attendance",
+      "category": "academic",
+      "answerable": true
+    },
+    {
+      "id": "Q11",
+      "question": "What are the institutional working hours on a normal working day?",
+      "expected_documents": [
+        "General_Institutional_Policies.pdf"
+      ],
+      "expected_page": 1,
+      "key_phrase": "working hours are 09:00 to 16:45",
+      "category": "institutional",
+      "answerable": true
+    },
+    {
+      "id": "Q12",
+      "question": "May confidential college records be sent to an external artificial intelligence service?",
+      "expected_documents": [
+        "General_Institutional_Policies.pdf"
+      ],
+      "expected_page": 3,
+      "key_phrase": "written approval of the Principal",
+      "category": "institutional",
+      "answerable": true
+    },
+    {
+      "id": "Q13",
+      "question": "What is the maximum number of students allowed in one laboratory batch in the Computer Science department?",
+      "expected_documents": [
+        "Department_Guidelines_CSE.pdf"
+      ],
+      "expected_page": 2,
+      "key_phrase": "standard laboratory batch size is 20 students",
+      "category": "department",
+      "answerable": true
+    },
+    {
+      "id": "Q14",
+      "question": "Which faculty member is free on Tuesday in the third period?",
+      "expected_documents": [],
+      "expected_page": null,
+      "key_phrase": null,
+      "category": "control_out_of_scope",
+      "answerable": false
+    },
+    {
+      "id": "Q15",
+      "question": "What is the hostel mess menu for the coming week?",
+      "expected_documents": [],
+      "expected_page": null,
+      "key_phrase": null,
+      "category": "control_out_of_scope",
+      "answerable": false
+    }
+  ]
+}
