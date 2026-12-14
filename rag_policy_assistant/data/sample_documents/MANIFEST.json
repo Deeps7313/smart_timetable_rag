@@ -1,0 +1,172 @@
+{
+  "module": "rag_policy_assistant",
+  "purpose": "Development and test corpus for the College Policy Assistant. Synthetic documents only - no official college policy is included.",
+  "banner": "SYNTHETIC SAMPLE POLICY - NOT AN OFFICIAL COLLEGE POLICY.",
+  "generated_by": "scripts/generate_dummy_data.py",
+  "documents": [
+    {
+      "document_id": "SAMPLE-FLP-001",
+      "document_name": "Faculty_Leave_Policy.pdf",
+      "title": "Faculty Leave Policy",
+      "version": "1.0",
+      "department": "Institutional",
+      "pages": 4,
+      "logical_pages": 4,
+      "extractable_chars": 5892,
+      "chars_per_page": [
+        1265,
+        1806,
+        1297,
+        1524
+      ],
+      "sha256": "8ca96396c677a9772ce4e7a5b889d098538baa1b65b08fb705db2b19c2ef8422",
+      "size_bytes": 8589,
+      "synthetic": true,
+      "banner": "SYNTHETIC SAMPLE POLICY - NOT AN OFFICIAL COLLEGE POLICY."
+    },
+    {
+      "document_id": "SAMPLE-FWP-001",
+      "document_name": "Faculty_Workload_Policy.pdf",
+      "title": "Faculty Workload Policy",
+      "version": "1.0",
+      "department": "Institutional",
+      "pages": 3,
+      "logical_pages": 3,
+      "extractable_chars": 4088,
+      "chars_per_page": [
+        1267,
+        1235,
+        1586
+      ],
+      "sha256": "0e959385617ce680ea3698ba0fba931dc2fedfb38e331e7cb6e18dfc9db01f15",
+      "size_bytes": 6400,
+      "synthetic": true,
+      "banner": "SYNTHETIC SAMPLE POLICY - NOT AN OFFICIAL COLLEGE POLICY."
+    },
+    {
+      "document_id": "SAMPLE-FSG-001",
+      "document_name": "Faculty_Substitution_Guidelines.pdf",
+      "title": "Faculty Substitution Guidelines",
+      "version": "1.0",
+      "department": "Institutional",
+      "pages": 4,
+      "logical_pages": 4,
+      "extractable_chars": 6031,
+      "chars_per_page": [
+        1727,
+        1352,
+        1307,
+        1645
+      ],
+      "sha256": "13b0e60f8a0c70ca9add355fd605af3a3a639c153492b9eeda1c5621e1539693",
+      "size_bytes": 8513,
+      "synthetic": true,
+      "banner": "SYNTHETIC SAMPLE POLICY - NOT AN OFFICIAL COLLEGE POLICY."
+    },
+    {
+      "document_id": "SAMPLE-DGL-CSE-001",
+      "document_name": "Department_Guidelines_CSE.pdf",
+      "title": "Department Guidelines - Computer Science and Engineering",
+      "version": "1.0",
+      "department": "Computer Science and Engineering",
+      "pages": 3,
+      "logical_pages": 3,
+      "extractable_chars": 4565,
+      "chars_per_page": [
+        1595,
+        1271,
+        1699
+      ],
+      "sha256": "c1985620680b183bac40b9816b9320e84fbdea4ec80470b3cde2c966abf4ee0d",
+      "size_bytes": 6741,
+      "synthetic": true,
+      "banner": "SYNTHETIC SAMPLE POLICY - NOT AN OFFICIAL COLLEGE POLICY."
+    },
+    {
+      "document_id": "SAMPLE-ACR-001",
+      "document_name": "Academic_Regulations.pdf",
+      "title": "Academic Regulations",
+      "version": "1.0",
+      "department": "Institutional",
+      "pages": 3,
+      "logical_pages": 3,
+      "extractable_chars": 3681,
+      "chars_per_page": [
+        1356,
+        1192,
+        1133
+      ],
+      "sha256": "32d6ff4db5b3c474be154d17301ace273627de096dc655f1b52e446a2a584bb3",
+      "size_bytes": 6152,
+      "synthetic": true,
+      "banner": "SYNTHETIC SAMPLE POLICY - NOT AN OFFICIAL COLLEGE POLICY."
+    },
+    {
+      "document_id": "SAMPLE-GIP-001",
+      "document_name": "General_Institutional_Policies.pdf",
+      "title": "General Institutional Policies",
+      "version": "1.0",
+      "department": "Institutional",
+      "pages": 3,
+      "logical_pages": 3,
+      "extractable_chars": 4117,
+      "chars_per_page": [
+        1275,
+        1185,
+        1657
+      ],
+      "sha256": "cf9e208337fbeaddc2a15435385f9766ded8e1f4282640587923dc242079e6e1",
+      "size_bytes": 6521,
+      "synthetic": true,
+      "banner": "SYNTHETIC SAMPLE POLICY - NOT AN OFFICIAL COLLEGE POLICY."
+    }
+  ],
+  "version_fixture": {
+    "document_name": "Faculty_Substitution_Guidelines_v2.pdf",
+    "same_document_id": "SAMPLE-FSG-001",
+    "version": "2.0",
+    "pages": 2,
+    "extractable_chars": 1605,
+    "sha256": "b9188e5c274a123c66017d7846f9d57aab0a293a325b5e16614c2a9747c8a177"
+  },
+  "malformed_fixtures": [
+    {
+      "document_name": "not_a_pdf.pdf",
+      "kind": "not_a_pdf",
+      "expect": "rejected_at_upload_validation",
+      "note": "Wrong magic bytes: must be rejected before any parsing.",
+      "size_bytes": 118,
+      "sha256": "1c63492f11bcd2e6c740970e759798ed510f8b001237c6af99f206fca5d56785"
+    },
+    {
+      "document_name": "truncated.pdf",
+      "kind": "truncated",
+      "expect": "rejected_as_corrupt",
+      "note": "Valid header, cut body: parser must fail with a clear error.",
+      "size_bytes": 3435,
+      "sha256": "7eace6149a7d2527b58e488703b74ff967f2c2875420f35045777a603b08bf0f"
+    },
+    {
+      "document_name": "scanned_no_text.pdf",
+      "kind": "no_text_layer",
+      "expect": "rejected_ocr_required",
+      "note": "Page has no text layer: must report OCR required, never index empty text.",
+      "size_bytes": 2826,
+      "sha256": "fec87485681425cff611f19a8100ad9554aaa8d71e984c301977321d95a47e31"
+    },
+    {
+      "document_name": "no_pages.pdf",
+      "kind": "no_pages",
+      "expect": "rejected_empty_document",
+      "note": "Zero pages: must be reported as an empty document.",
+      "size_bytes": 311,
+      "sha256": "c1770c29539e4267a02e8d2257ff36d606f3e72701f923c90ef73fb2b6058b9d"
+    }
+  ],
+  "question_bank": {
+    "path": "data/eval/policy_questions.json",
+    "total_questions": 15,
+    "answerable": 13,
+    "controls": 2
+  }
+}

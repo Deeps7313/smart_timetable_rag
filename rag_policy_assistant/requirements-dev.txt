@@ -1,0 +1,9 @@
+# =====================================================================
+# Development / test-only dependencies
+#
+# Runtime dependencies live in requirements.txt.
+#   pip install -r requirements-dev.txt
+# =====================================================================
+
+pytest==9.2.0          # test runner
+reportlab==4.4.4       # generates the synthetic sample policy PDFs
